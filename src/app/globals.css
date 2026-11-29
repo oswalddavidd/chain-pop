@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource/dela-gothic-one/latin-400.css";
+@import "@fontsource-variable/figtree";
+
+/* Dark is the default; light is opt-in through data-theme. */
+:root {
+  color-scheme: dark;
+  --bg: #1b0f24; --panel: #2b1a37; --raised: #3a2548; --ink: #fdf1f7; --mute: #cdb5d6; --line: #533a62;
+  --c1: #3987e5; --c2: #d95926; --c3: #199e70;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff; --panel: #fbe6f0; --raised: #f4d3e3; --ink: #1b0f24; --mute: #614a6d; --line: #d9bccb;
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-raised: var(--raised); --color-ink: var(--ink);
+  --color-mute: var(--mute); --color-line: var(--line);
+  --color-dk: #1b0f24; --color-pink: #ff79b4; --color-lemon: #ffd84d; --color-sky: #6ccbf7; --color-mint: #6fdcab; --color-peri: #9db4ff;
+  --font-display: "Dela Gothic One", "Figtree Variable", sans-serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+}
+@layer base {
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.12; text-wrap: balance; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #6ccbf7; outline-offset: 3px; border-radius: 8px; }
+  :root[data-theme="light"] :focus-visible { outline-color: #1b5fa8; }
+  .on-color :focus-visible { outline-color: #1b0f24; }
+}
+@utility wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 16px; }
+@utility tnum { font-variant-numeric: tabular-nums; }
+
+@layer components {
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 23px; font-weight: 700; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.96); }
+.btn-pink { background: #ff79b4; color: #1b0f24; }
+.btn-line { border: 2px solid var(--line); color: var(--ink); }
+.on-color .btn-line { border-color: #1b0f24; color: #1b0f24; }
+
+.bubble { position: relative; border-radius: 50%; aspect-ratio: 1; color: #1b0f24; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .5s linear; }
+.bubble::after { content: ""; position: absolute; left: 17%; top: 13%; width: 26%; height: 15%; border-radius: 50%; background: #fff; opacity: .75; transform: rotate(-32deg); }
+.bubble.holding { transform: scale(1.16); }
+@keyframes pop { 0% { transform: scale(1.16); } 45% { transform: scale(1.32); opacity: .5; } 100% { transform: scale(0); opacity: 0; } }
+.bubble.popped { animation: pop .28s ease-out forwards; }
+@keyframes arrive { from { opacity: 0; transform: scale(.7); } }
+.arrive { animation: arrive .35s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .btn:hover { transform: none; }
+}

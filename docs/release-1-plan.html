@@ -1,0 +1,235 @@
+<title>Chain Pop Release 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday: a product proposal carrying its own playful brand
+   IDEA bubbles on a chain; holding one until it pops is the product's gesture
+   PICTURE the visitor loop as linked bubbles, share leading back to the start
+   COLOUR aubergine ink, bubblegum field; lemon, sky, mint as working colours
+   TYPE Dela Gothic One + Figtree
+   LAYOUT pink band: title and ask, loop full width below; phone: loop turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0f24);--ink:light-dark(#1b0f24,#fdf1f7);--soft:light-dark(#fbe6f0,#2b1a37);--line:light-dark(#d9bccb,#533a62);--mute:light-dark(#614a6d,#cdb5d6);--pink:#ff79b4;--lemon:#ffd84d;--sky:#6ccbf7;--mint:#6fdcab;--dk:#1b0f24}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:"Dela Gothic One",Figtree,sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:18px}
+p{margin:0 0 12px;max-width:68ch}
+.hero{background:var(--pink);color:var(--dk);--bg:#ff79b4;--ink:#1b0f24;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.ask{background:var(--dk);color:#fff;border-radius:20px;padding:18px 20px}
+.ask p{margin:0 0 8px}
+.ask ul{margin:0;padding-left:20px}
+.fig{position:relative;margin:20px 0 0}
+.fig>svg{display:block;width:100%;height:100%}
+.fig text{font:600 14px Figtree,sans-serif;fill:currentColor}
+.fig .el{paint-order:stroke;stroke:var(--bg);stroke-width:5px;font-weight:400}
+.fig .n{fill:#1b0f24}
+figcaption,.cap{color:var(--mute);font-size:15px;max-width:75ch;margin-top:10px}
+.hero figcaption{color:var(--dk)}
+figure{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+button{font:600 16px Figtree,sans-serif;cursor:pointer}
+.tools button{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:22px;background:transparent;color:var(--ink)}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid #2a8fd0;outline-offset:3px}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.slot{display:flex;flex-direction:column;gap:10px}
+.slot>p{margin:0;font-size:15px;color:var(--mute)}
+.ph{--pb:#1b0f24;--pi:#fdf1f7;--pc:#33203f;--pm:#cdb5d6;background:var(--pb);color:var(--pi);border:6px solid #3d2a49;border-radius:32px;padding:14px;min-height:540px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.4}
+.ph.lt{--pb:#fff;--pi:#1b0f24;--pc:#fbe6f0;--pm:#614a6d}
+.ph .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.demo{font-size:13px;font-weight:800;background:var(--lemon);color:var(--dk);padding:1px 8px;border-radius:8px;white-space:nowrap}
+.box{background:var(--pc);border-radius:16px;padding:12px}
+.srch{border:2px solid var(--pm);border-radius:22px;padding:9px 14px;color:var(--pm)}
+.big{font:400 22px/1.15 "Dela Gothic One",sans-serif}
+.card{background:#1b0f24;color:#fff;border-radius:22px;padding:14px;border:3px solid var(--sky)}
+.card svg{display:block;width:100%;height:128px;background:var(--sky);border-radius:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.row b{text-align:right}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:12px;font-weight:600}
+.fact{background:var(--mint);color:var(--dk)}
+.read{border:2px dashed var(--pink)}
+.cta{background:var(--pink);color:var(--dk);font-weight:800;text-align:center;border-radius:22px;padding:11px;margin-top:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bub{aspect-ratio:1;border-radius:50%;border:0;color:var(--dk);font:400 18px "Dela Gothic One",sans-serif;width:100%;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .6s linear}
+.bub.p{background:var(--mint)}
+.bub.f{background:var(--lemon)}
+.bub.hold{transform:scale(1.14)}
+.meter{height:26px;border-radius:13px;background:var(--lemon);overflow:hidden}
+.meter i{display:block;height:100%;width:62%;background:var(--mint)}
+.re{min-height:44px;border:2px solid var(--pm);border-radius:22px;background:transparent;color:var(--pi)}
+.cast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px}
+.cast svg{display:block;width:100%;height:150px;border-radius:20px;margin-bottom:10px}
+.cast p{font-size:15px;margin:4px 0}
+.mute{color:var(--mute)}
+.softb{background:var(--soft);--bg:light-dark(#fbe6f0,#2b1a37)}
+.gantt{display:grid;gap:8px;margin:18px 0}
+.g{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 64px;gap:12px;align-items:center}
+.trk{background:var(--soft);border-radius:10px;height:32px}
+.trk i{display:block;height:100%;border-radius:10px}
+.g b{white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
+.cols ul{margin:8px 0 0;padding-left:20px}
+@media(max-width:960px){.phones{grid-template-columns:1fr 1fr}.cast{grid-template-columns:repeat(6,minmax(0,1fr))}.cast>div{grid-column:span 2}.cast>div:nth-child(n+4){grid-column:span 3}}
+@media(max-width:600px){.top,.cols{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:minmax(0,1fr)}.ph{max-width:340px;width:100%;margin:auto}.cast{grid-template-columns:1fr 1fr}.cast>div,.cast>div:nth-child(n+4){grid-column:auto}.cast>div:last-child{grid-column:1/-1}.g{grid-template-columns:minmax(0,1fr) 64px}.g .trk{grid-column:1/-1;grid-row:2}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:800}}
+@media(prefers-reduced-motion:reduce){.bub{transition:none}}
+</style>
+
+<header class="band hero"><div class="in">
+<div class="top">
+<div><h1>Chain Pop Release 1: scan, vote, share, repeat</h1>
+<p style="margin-top:14px">Wallet Pop comes first, Token Pop second. A simple vote stands in for Pop Court. About 13 weeks full-time for one person, or 26 at half-time. No code has been written.</p></div>
+<div class="ask"><p><b>Needs your “go” or a change</b></p><ul><li>Solana as the first blockchain</li><li>Dark by default, light toggle from day one</li><li>“Pop or Flop” as the vote’s name</li></ul></div>
+</div>
+<figure><div class="fig" id="loop" role="img" aria-label="Visitor loop: a shared link or the home page leads to one scan box, then a wallet card or token report, then a friend challenge or vote, then sharing, which brings a friend to the start."></div>
+<figcaption>One scan box serves both products. Every path ends in something shareable, and no account is needed to scan or look. Voting and claiming a wallet need one.</figcaption></figure>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>Four screens carry the release</h2>
+<p>Try the language and theme switches, then press and hold a bubble on the last screen. All names and numbers in the screens are invented demo data.</p>
+<div class="tools" role="group" aria-label="Preview options"><button id="b-en" aria-pressed="true">English</button><button id="b-id" aria-pressed="false">Indonesia</button><button id="b-dk" aria-pressed="true">Dark</button><button id="b-lt" aria-pressed="false">Light</button></div>
+<div class="phones">
+<div class="slot"><div class="ph"><div class="bar"><span>Chain Pop</span><span class="demo">DEMO DATA</span></div>
+<div class="srch" data-t="search"></div>
+<div class="box"><div data-t="dtoken" style="color:var(--pm)"></div><div class="big">Kerupuk</div><div data-t="dtokens"></div></div>
+<div class="box"><div data-t="dwallet" style="color:var(--pm)"></div><div class="big" data-t="whale"></div><div data-t="dwallets"></div></div>
+<div class="box"><div data-t="lead" style="color:var(--pm)"></div><div class="row"><span>rani</span><b data-t="l1"></b></div><div class="row"><span>bima</span><b data-t="l2"></b></div></div>
+<div class="cta" data-t="scan"></div></div><h3>Home</h3><p>One daily token and one owner-claimed wallet. The leaderboard counts activity, never profit.</p></div>
+
+<div class="slot"><div class="ph"><div class="bar"><span>Wallet Pop</span><span class="demo">DEMO DATA</span></div>
+<div class="card"><svg viewBox="0 0 120 120"><use href="#c-diamond"/></svg><div class="big" data-t="diamond"></div><div data-t="dj" style="margin:6px 0 10px"></div>
+<div class="row"><span data-t="hold"></span><b data-t="holdv"></b></div><div class="row"><span data-t="swaps"></span><b>214</b></div><div class="row"><span data-t="age"></span><b data-t="agev"></b></div></div>
+<div><span class="chip fact" data-t="fact"></span> <span class="chip read" data-t="read"></span></div>
+<div style="color:var(--pm)" data-t="cover"></div>
+<div class="cta" data-t="chall"></div></div><h3>Wallet Pop</h3><p>The card stays dark in both themes. It is unlisted until its owner signs to claim it.</p></div>
+
+<div class="slot"><div class="ph"><div class="bar"><span>Token Pop</span><span class="demo">DEMO DATA</span></div>
+<div class="big">Kerupuk <span style="color:var(--pm)">KRPK</span></div>
+<svg viewBox="0 0 220 70" preserveAspectRatio="none" style="width:100%;height:76px" role="img" aria-label="Demo price line"><path d="M0 70V50L30 44 60 52 90 30 120 36 150 18 185 26 220 12V70Z" fill="#6ccbf7"/></svg>
+<div class="box"><div class="row"><span data-t="liq"></span><b>$2.4M</b></div><div class="row"><span data-t="top"></span><b>31%</b></div><div class="row"><span data-t="mint"></span><b data-t="off"></b></div><div class="row"><span data-t="freeze"></span><b data-t="on"></b></div><div class="row"><span data-t="insid"></span><b data-t="unk"></b></div></div>
+<div><span class="chip fact" data-t="src"></span></div><div data-t="warn"></div>
+<div class="cta" data-t="vote"></div></div><h3>Token Pop</h3><p>One screen of evidence. Missing data says “unknown”. Nothing is ever called safe.</p></div>
+
+<div class="slot"><div class="ph"><div class="bar"><span>Pop or Flop</span><span class="demo">DEMO DATA</span></div>
+<div class="big" data-t="q"></div>
+<div id="ask"><div class="two"><button class="bub p" data-v="Pop">Pop</button><button class="bub f" data-v="Flop">Flop</button></div><p style="margin-top:18px" data-t="holdit"></p></div>
+<div id="res" hidden aria-live="polite"><p class="big" id="mine"></p><div class="meter"><i></i></div><div class="row"><b>Pop 62%</b><b>Flop 38%</b></div><p data-t="senti"></p><button class="re" id="again" data-t="change" style="width:100%"></button></div>
+<div class="cta" data-t="share"></div></div><h3>Vote</h3><p>Results stay hidden until you vote. One vote per account per token, changeable.</p></div>
+</div></div></section>
+
+<section class="band softb"><div class="in">
+<h2>Five personalities, chosen by rules rather than AI</h2>
+<p>Fixed rules pick the type. AI may only phrase the joke around stored numbers. “Not enough history” is a real result. Thresholds get calibrated on real wallets.</p>
+<div class="cast" id="cast"></div>
+<p class="cap" style="margin-top:18px">Later, because the data is harder: Early Hunter, Serial Farmer and Exit Liquidity. The last would be visible only to the owner until they share it.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Where a scan’s answer comes from</h2>
+<figure><div class="fig" id="arch" role="img" aria-label="Data path: browser sends an address to the Next.js server. If the stored result is stale, a worker fetches provider data, rules compute facts and a personality, AI writes a joke from those facts, and the result is stored in Postgres."></div>
+<figcaption>Keys stay on the server. A result under 24 hours old skips the worker entirely, which is what keeps a viral day affordable. AI text containing a number not found in the facts is replaced by a template.</figcaption></figure>
+<div class="cols" style="margin-top:28px">
+<div><h3>Labels readers can trust</h3><p style="margin-top:10px"><span class="chip fact">On-chain</span> carries a source and time.<br><span class="chip read" style="margin-top:8px">Our read</span> opens the rule behind it.</p><p>Each value is stored with source, time and status, and the interface refuses to show one without a source.</p></div>
+<div><h3>Two languages, written twice</h3><p style="margin-top:10px">English and Indonesian live at /en and /id. Jokes are written natively in each. Share cards use the sharer’s language. Prices stay in USD, and user text is not translated.</p></div>
+</div>
+<h3 style="margin-top:20px">Wallet-data cost, estimated</h3>
+<div class="scroll"><table><thead><tr><th>Scans a month</th><th>Birdeye</th><th>Helius</th><th>Total</th></tr></thead><tbody><tr><td>10,000</td><td>$39</td><td>$49</td><td><b>$88</b></td></tr><tr><td>100,000</td><td>$199</td><td>$249</td><td><b>$448</b></td></tr></tbody></table></div>
+<p class="cap">Excludes hosting, email and AI. Assumes about 190 Birdeye units and up to 500 Helius credits per scan. Still to check: Birdeye plan access and display rights, and GoPlus’s Solana coverage.</p>
+</div></section>
+
+<section class="band softb" style="--soft:light-dark(#f3cfe0,#3d2a49)"><div class="in">
+<h2>Thirteen full-time weeks, most of them on the two Pops</h2>
+<div class="gantt" id="gantt"></div>
+<p><b>Then decide on Pop Court.</b> Proposed gate: 15% or more of scanners return within 7 days. Wallet Pop tends to spike and fade, so repeat visits are the number that matters. All durations and the gate are estimates.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What ships, and what waits</h2>
+<div class="cols"><div><h3>In Release 1</h3><ul><li>Scan, 5 personalities, claim, friend face-off</li><li>Token search and evidence report</li><li>Pop or Flop vote</li><li>Discovery home, profile, leaderboard</li><li>Email and wallet login, reporting</li><li>Share images, two languages, two themes</li></ul></div>
+<div><h3>Waiting</h3><ul><li>Pop Court: cases, arguments, split verdicts, settlement</li><li>Comments, following, reputation</li><li>Personalized feed and notifications</li><li>More blockchains</li><li>No token, no betting, no paid verdicts</li></ul></div></div>
+<h2 style="margin-top:40px">What could go wrong</h2>
+<table class="stack"><thead><tr><th>Risk</th><th>Response</th></tr></thead><tbody>
+<tr><td>People scan once and leave</td><td>Daily token and friend face-offs. Judge success by return visits.</td></tr>
+<tr><td>Wallet cards are easy to copy</td><td>Better characters, native Indonesian humor, honest data.</td></tr>
+<tr><td>Strangers get mocked</td><td>Unlisted by default. Only owner-claimed wallets can be featured.</td></tr>
+<tr><td>Votes are botted</td><td>One vote per account, rate limits, bot challenge. Reduced, never eliminated.</td></tr>
+<tr><td>A viral day runs up the bill</td><td>24-hour cache, queue, per-IP limits, hard daily spending ceiling.</td></tr>
+<tr><td>Indonesia’s POJK 6/2026 applies</td><td>Lawyer review before public launch. No buy or sell wording.</td></tr></tbody></table>
+<h2 style="margin-top:40px">After your “go”</h2>
+<ol><li>Give this folder its own Git repository.</li><li>Build the frontend with labeled demo data, in both languages and themes.</li><li>Test real wallets. This needs free Helius and Birdeye API keys from you.</li></ol>
+<p class="mute">Still to check before paying for branding: trademark, domain and handles for the name. 29 November 2026.</p>
+</div></section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="eyes"><circle r="7" cx="-11" fill="#fff"/><circle r="7" cx="11" fill="#fff"/><circle r="3.4" cx="-9" fill="#1b0f24"/><circle r="3.4" cx="13" fill="#1b0f24"/></g>
+<g id="c-diamond"><path d="M32 34H88L106 58 60 108 14 58Z" fill="#fff"/><path d="M60 34H88L106 58 60 108Z" fill="#ffd84d"/><path d="M32 34 42 58 60 34 78 58 88 34M14 58H106" fill="none" stroke="#1b0f24" stroke-width="3"/><use href="#eyes" x="60" y="70"/><path d="M52 85q8 6 16 0" fill="none" stroke="#1b0f24" stroke-width="3"/></g>
+<g id="c-degen"><rect x="28" y="30" width="64" height="64" rx="14" fill="#fff" transform="rotate(-12 60 62)"/><g transform="rotate(-12 60 62)"><circle cx="44" cy="46" r="6" fill="#ff79b4"/><circle cx="76" cy="78" r="6" fill="#ff79b4"/><use href="#eyes" x="60" y="59"/><path d="M48 76q12 14 22-2" fill="#1b0f24"/></g><path d="M14 40l10 6M10 62h12M98 100l8 8" stroke="#1b0f24" stroke-width="4" stroke-linecap="round"/></g>
+<g id="c-swing"><path d="M22 10H98M30 10 46 84M74 10 90 84" stroke="#1b0f24" stroke-width="4"/><rect x="38" y="82" width="60" height="9" rx="4" fill="#1b0f24"/><circle cx="66" cy="56" r="27" fill="#ff79b4"/><use href="#eyes" x="66" y="52"/><path d="M57 66q9 8 18 0" fill="none" stroke="#1b0f24" stroke-width="3"/></g>
+<g id="c-whale"><path d="M12 66q4-32 44-32 36 0 42 30 2-14-8-24 14 0 18 8 6-8 12-6-2 16-12 22-2 34-46 34Q14 98 12 66Z" fill="#1b4e78"/><path d="M14 74q30 14 72 2-6 22-34 22-34 0-38-24Z" fill="#fff"/><use href="#eyes" x="38" y="58"/><path d="M50 28q-2-14-12-14M50 28q2-14 12-14" fill="none" stroke="#1b4e78" stroke-width="5" stroke-linecap="round"/></g>
+<g id="c-ghost"><path d="M28 104V56a32 32 0 0 1 64 0v48l-11-9-10 9-11-9-11 9-10-9Z" fill="#fff"/><path d="M74 28a32 32 0 0 1 18 28v48l-11-9-5 4Z" fill="#d7c6e0"/><use href="#eyes" x="58" y="58"/><ellipse cx="58" cy="76" rx="5" ry="7" fill="#1b0f24"/></g>
+</defs></svg>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const T={
+search:['Wallet, token or name','Wallet, token, atau nama'],dtoken:['Today’s token','Token hari ini'],dtokens:['412 votes so far','412 suara sejauh ini'],dwallet:['Wallet of the day, claimed','Wallet hari ini, diklaim'],whale:['The Whale','Si Paus'],dwallets:['Moves slowly. Makes waves.','Geraknya pelan. Ombaknya besar.'],lead:['This week','Minggu ini'],l1:['9 face-offs','9 duel'],l2:['7 face-offs','7 duel'],scan:['Scan something','Scan sekarang'],
+diamond:['Diamond Hands','Si Tangan Berlian'],dj:['Watched it drop 80%. Made tea.','Turun 80%. Masih sempat ngopi.'],hold:['Median hold','Median simpan'],holdv:['143 days','143 hari'],swaps:['Swaps','Swap'],age:['Wallet age','Umur wallet'],agev:['2.4 years','2,4 tahun'],fact:['On-chain','On-chain'],read:['Our read','Tafsiran kami'],cover:['Based on all 214 swaps found','Dari 214 swap yang ditemukan'],chall:['Challenge a friend','Tantang teman'],
+liq:['Liquidity','Likuiditas'],top:['Top 10 holders','10 pemegang teratas'],mint:['Can mint more','Bisa cetak lagi'],off:['No','Tidak'],freeze:['Can freeze wallets','Bisa bekukan wallet'],on:['Yes, risk','Ya, risiko'],insid:['Insider-like activity','Aktivitas mirip orang dalam'],unk:['Unknown','Belum diketahui'],src:['Source and time shown','Sumber dan waktu tampil'],warn:['The freeze authority is still active.','Otoritas pembekuan masih aktif.'],vote:['Pop or Flop?','Pop atau Flop?'],
+q:['Kerupuk: Pop or Flop?','Kerupuk: Pop atau Flop?'],holdit:['Press and hold until it pops','Tekan dan tahan sampai pecah'],senti:['Community mood, not advice.','Suasana komunitas, bukan saran.'],change:['Change my vote','Ubah suara'],share:['Share','Bagikan']};
+let L=0,mine='';
+const said=()=>{$('mine').textContent=mine?(L?'Kamu pilih ':'You said ')+mine:''};
+const lang=n=>{L=n;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[e.dataset.t][n]});$('b-en').setAttribute('aria-pressed',!n);$('b-id').setAttribute('aria-pressed',!!n);said()};
+const theme=l=>{document.querySelectorAll('.ph').forEach(e=>e.classList.toggle('lt',l));$('b-dk').setAttribute('aria-pressed',!l);$('b-lt').setAttribute('aria-pressed',l)};
+$('b-en').onclick=()=>lang(0);$('b-id').onclick=()=>lang(1);$('b-dk').onclick=()=>theme(false);$('b-lt').onclick=()=>theme(true);
+const pop=v=>{mine=v;said();$('ask').hidden=true;$('res').hidden=false};
+document.querySelectorAll('.bub').forEach(b=>{let t=0;const stop=()=>{clearTimeout(t);b.classList.remove('hold')};
+b.onpointerdown=()=>{b.classList.add('hold');t=setTimeout(()=>{stop();pop(b.dataset.v)},600)};
+b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.oncontextmenu=e=>e.preventDefault();
+b.onclick=e=>{if(e.detail===0)pop(b.dataset.v)}});
+$('again').onclick=()=>{$('res').hidden=true;$('ask').hidden=false};
+lang(0);
+$('cast').innerHTML=[['diamond','#6ccbf7','Diamond Hands','Median hold over 90 days, with enough closed positions.','Turun 80%. Masih sempat ngopi.'],['degen','#ffd84d','The Degen','Swaps often, mostly tokens under a week old.','Riset? Nanti, habis beli.'],['swing','#6fdcab','Swing Trader','Holds 2 to 30 days, with repeated round trips.','Datang, untung, pamit. Kadang cuma pamit.'],['whale','#6ccbf7','The Whale','Portfolio value above a set threshold.','Geraknya pelan. Ombaknya besar.'],['ghost','#ff79b4','Ghost Wallet','Silent for 6+ months after real activity.','Terakhir online: zaman dulu.']].map(c=>`<div><svg viewBox="0 0 120 120" style="background:${c[1]}" aria-hidden="true"><use href="#c-${c[0]}"/></svg><h3>${c[2]}</h3><p>${c[3]}</p><p class="mute" lang="id">“${c[4]}”</p></div>`).join('');
+let at=0;
+$('gantt').innerHTML=[['Foundation and design',1,'#ffd84d'],['Data test on real wallets',1,'#ffd84d'],['Wallet Pop',3,'#ff79b4'],['Token Pop',3,'#6ccbf7'],['Vote and accounts',2,'#6fdcab'],['Hardening, language review',1,'#ffd84d'],['Closed beta',2,'#6fdcab']].map(([n,w,c])=>{const h=`<div class="g"><span>${n}</span><div class="trk"><i style="margin-left:${at/13*100}%;width:${w/13*100}%;background:${c}"></i></div><b>${w} wk${w>1?'s':''}</b></div>`;at+=w;return h}).join('');
+
+const loopN=[['Shared|link','#fff',.08,.3,.25,.08],['Home','#fff',.08,.78,.75,.08],['Scan','#ffd84d',.29,.54,.5,.29],['Wallet|Pop','#6ccbf7',.5,.3,.25,.5],['Token|Pop','#6ccbf7',.5,.78,.75,.5],['Challenge','#6fdcab',.71,.3,.25,.71],['Vote','#6fdcab',.71,.78,.75,.71],['Share','#ffd84d',.92,.54,.5,.92]];
+const loopE=[[0,2,''],[1,2,''],[2,3,'wallet'],[2,4,'token'],[3,5,'dare a friend'],[4,6,'have a say'],[5,7,'result'],[6,7,'result']];
+const archN=[['Browser','#fff',.1,.2,.26,.1],['Next.js|server','#ffd84d',.37,.2,.76,.1],['Worker','#ff79b4',.64,.2,.76,.37],['Helius, Birdeye,|GoPlus','#6ccbf7',.89,.2,.26,.37],['Postgres','#6fdcab',.37,.78,.76,.9],['Rules','#ff79b4',.64,.78,.76,.64],['AI joke|writer','#6ccbf7',.89,.78,.26,.64]];
+const archE=[[0,1,'address'],[1,2,'if stale'],[2,3,'fetch',1],[2,5,'facts'],[5,4,'result'],[5,6,'facts',1],[4,1,'stored result']];
+const mk=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="currentColor"/></marker></defs>`;
+const graph=(host,N,E,round)=>{
+const draw=()=>{
+const W=host.clientWidth;if(!W)return;
+const nar=W<620,H=round?(nar?640:340):(nar?600:300);host.style.height=H+'px';
+const r=round?Math.min(nar?44:56,W*(nar?.13:.072)):0,bw=round?0:(nar?Math.min(140,W*.38):Math.min(160,W*.18)),bh=66,id='m-'+host.id;
+const P=N.map(n=>[(nar?n[4]:n[2])*W,(nar?n[5]:n[3])*H]);
+const edge=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),c=dx/d,s=dy/d;const k=round?r+5:Math.min(Math.abs(c)>.001?(bw/2)/Math.abs(c):1e9,Math.abs(s)>.001?(bh/2)/Math.abs(s):1e9)+5;return[a[0]+c*k,a[1]+s*k,b[0]-c*k,b[1]-s*k]};
+let o='';
+E.forEach(([f,t,l,two])=>{
+if(!round&&nar&&f===4&&t===1){const x=6,y0=P[4][1],y1=P[0][1];o+=`<path d="M${P[4][0]-bw/2-5} ${y0}H${x}V${y1+bh/2+26}H${P[0][0]}V${y1+bh/2+5}" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#${id})"/><text class="el" x="${P[0][0]}" y="${y0-10}" text-anchor="middle">${l}</text>`;return}
+const q=edge(P[f],P[t]);
+o+=`<line x1="${q[0]}" y1="${q[1]}" x2="${q[2]}" y2="${q[3]}" stroke="currentColor" stroke-width="2.5" marker-end="url(#${id})" ${two?`marker-start="url(#${id})"`:''}/>`;
+if(l&&(!round||W>860)){const mx=(q[0]+q[2])/2,my=(q[1]+q[3])/2,ver=Math.abs(q[0]-q[2])<8,flat=Math.abs(q[1]-q[3])<8;
+o+=`<text class="el" x="${mx+(ver?10:0)}" y="${my+(ver?5:flat?-9:5)}" text-anchor="${ver?'start':'middle'}">${l}</text>`}});
+if(round&&!nar){const a=P[7],b=P[0];o+=`<path d="M${a[0]} ${a[1]-r-5}C${a[0]} ${-12} ${W*.75} 14 ${W*.5} 14S${b[0]} -2 ${b[0]} ${b[1]-r-5}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round" marker-end="url(#${id})"/><text class="el" x="${W*.5}" y="19" text-anchor="middle">a friend opens it</text>`}
+if(round&&nar)o+=`<text class="el" x="${W/2+r+8}" y="${P[7][1]-4}">a friend</text><text class="el" x="${W/2+r+8}" y="${P[7][1]+14}">opens it</text>`;
+N.forEach((n,i)=>{const[x,y]=P[i],ls=n[0].split('|');
+o+=round?`<circle cx="${x}" cy="${y}" r="${r}" fill="${n[1]}" stroke="#1b0f24" stroke-width="3"/><path d="M${x-r*.66} ${y-r*.34}A${r*.75} ${r*.75} 0 0 1 ${x-r*.2} ${y-r*.72}" fill="none" stroke="${n[1]==='#fff'?'#ffc3dd':'#fff'}" stroke-width="5" stroke-linecap="round"/>`:`<rect x="${x-bw/2}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="18" fill="${n[1]}" stroke="#1b0f24" stroke-width="2"/>`;
+ls.forEach((s,j)=>{o+=`<text class="n" x="${x}" y="${y+5+(j-(ls.length-1)/2)*18}" text-anchor="middle"${s.length>13?' textLength="'+Math.min(bw-12,110)+'" lengthAdjust="spacingAndGlyphs"':''}>${s}</text>`})});
+host.innerHTML=`<svg aria-hidden="true">${mk(id)}${o}</svg>`};
+const ro=new ResizeObserver(draw);ro.observe(host);draw()};
+graph($('loop'),loopN,loopE,true);
+graph($('arch'),archN,archE,false);
+}
+</script>

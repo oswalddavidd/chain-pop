@@ -1,0 +1,77 @@
+{
+  "meta": { "title": "CHAIN POP", "tagline": "Temukan. Selidiki. Pilih. Pop!", "description": "Cari tahu sifat wallet kamu, dan apa isi sebuah token sebenarnya." },
+  "nav": { "home": "Jelajah", "scan": "Scan", "tokens": "Token", "ranks": "Peringkat", "you": "Kamu", "main": "Utama", "skip": "Langsung ke konten" },
+  "demoBar": "Data demo. Semua wallet, token, dan orang di sini rekaan.",
+  "theme": { "toLight": "Pakai tema terang", "toDark": "Pakai tema gelap" },
+  "lang": { "label": "Bahasa" },
+  "truth": { "fact": "On-chain", "demo": "Demo", "demoSource": "Data demo", "read": "Tafsiran kami", "unknown": "Belum diketahui", "source": "Sumber: {source}, {date}" },
+  "scan": {
+    "label": "Alamat wallet, alamat token, atau nama token",
+    "placeholder": "Tempel wallet atau ketik token",
+    "go": "Scan", "invalid": "Itu bukan alamat Solana atau token yang kami kenal. Cek lagi, ya.",
+    "try": "Atau kenalan sama wallet demo", "title": "Siapa di balik wallet ini?",
+    "lead": "Masukkan alamatnya. Kami baca kebiasaannya, lalu kasih tahu orangnya kayak apa."
+  },
+  "home": {
+    "title": "Wallet kamu punya kepribadian. Kenalan, yuk.",
+    "lead": "Tempel alamat Solana. Dapat karakter, buktinya, dan bahan buat grup chat.",
+    "popHint": "Pencet aja, sampai pop",
+    "todayToken": "Token hari ini", "todayWallet": "Wallet hari ini", "moreTokens": "Lagi disorot", "cast": "Para karakter",
+    "castLead": "Lima gaya hidup on-chain. Bukan adu cuan, cuma soal kebiasaan.", "seeReport": "Buka laporan lengkap", "seeWallet": "Kenalan sama wallet ini"
+  },
+  "archetype": {
+    "diamond": { "name": "Si Tangan Berlian", "line": "Jualnya jarang, kayak gerhana matahari.", "strength": "Chart goyang, dia tetap santai.", "weakness": "Kadang bertahan karena sayang, bukan karena hitungan.", "rule": "Biasanya hold 90 hari atau lebih, dari minimal 5 posisi yang sudah ditutup." },
+    "degen": { "name": "Si Degen", "line": "Tidur itu cuma jeda antar-candle.", "strength": "Sudah masuk saat yang lain masih cari link.", "weakness": "Banyak token cuma dikenal sekali lewat.", "rule": "100+ swap dalam 30 hari, dan minimal separuh tokennya dibeli di minggu pertama." },
+    "swing": { "name": "Si Swing Trader", "line": "Masuk, keluar, ngopi, masuk lagi.", "strength": "Punya ritme dan setia sama ritmenya.", "weakness": "Sering pamit pas mau seru.", "rule": "Biasanya hold 2 sampai 30 hari, dan minimal 3 token dibeli-jual penuh lebih dari sekali." },
+    "whale": { "name": "Si Paus", "line": "Dia nyemplung, sekolam ikut basah.", "strength": "Punya ruang buat sabar.", "weakness": "Nggak bisa jalan diam-diam.", "rule": "Nilai aset yang diketahui $1 juta atau lebih." },
+    "ghost": { "name": "Si Wallet Hantu", "line": "Terakhir kelihatan di sekitar chart lama.", "strength": "Kebal dari drama minggu ini.", "weakness": "Jangan-jangan lupa password.", "rule": "Minimal 10 swap, lalu sunyi 180 hari atau lebih." },
+    "none": { "name": "Masih Misteri", "notEnough": "Riwayatnya belum cukup buat dinilai dengan adil. Balik lagi setelah beberapa swap.", "noPattern": "Aktivitasnya banyak, tapi nggak ada satu kebiasaan yang menonjol. Susah ditebak. Salut." }
+  },
+  "wallet": {
+    "why": "Kenapa yang ini", "confidence": { "high": "Cocok banget", "medium": "Cukup cocok", "low": "Beda tipis" },
+    "runnerUp": "Ada sedikit {name} juga", "strength": "Kekuatan", "weakness": "Kelemahan", "badges": "Lencana", "noBadges": "Belum ada lencana.",
+    "facts": "Buktinya", "coverage": "Berdasarkan {n} swap. Aturan {version}, belum dikalibrasi dengan wallet asli.",
+    "holdTitle": "Berapa lama posisi disimpan", "dayUnit": " hr", "holdUnit": "Posisi yang ditutup menurut lama simpan",
+    "metric": { "ageDays": "Umur wallet", "totalSwaps": "Total swap", "swaps30d": "Swap, 30 hari", "distinctTokens": "Token pernah dipegang", "medianHoldDays": "Hold biasanya", "maxHoldDays": "Hold terlama", "daysSinceActive": "Terakhir aktif", "portfolioUsd": "Aset diketahui", "youngTokenShare": "Dibeli minggu pertama" },
+    "days": "{n, plural, other {# hari}}", "hours": "{n, plural, other {# jam}}", "ago": "{n, plural, =0 {Hari ini} other {# hari lalu}}",
+    "challenge": "Mulai adu wallet", "claim": "Klaim wallet ini", "claimSoon": "Klaim dibuka bersama data langsung.",
+    "notConnectedTitle": "Itu alamat asli", "notConnected": "Data Solana langsung belum tersambung, dan kami nggak mau mengarang angka. Sementara itu, kenalan dulu sama wallet demo.",
+    "invalidTitle": "Nggak ada apa-apa di alamat itu", "invalid": "Itu bukan alamat Solana yang valid. Mungkin ada karakter yang kurang."
+  },
+  "badge": {
+    "og": { "name": "Sesepuh", "rule": "Umur wallet 1.000+ hari" }, "centurion": { "name": "Seratus", "rule": "100+ swap" }, "explorer": { "name": "Penjelajah", "rule": "Pernah memegang 50+ token" },
+    "ironGrip": { "name": "Genggam Besi", "rule": "Menyimpan satu posisi setahun atau lebih" }, "selective": { "name": "Pemilih", "rule": "10+ swap di maksimal 12 token" }
+  },
+  "versus": {
+    "title": "Adu wallet", "pick": "Pilih lawan", "pickLead": "Kirim link ke teman, atau pilih lawan demo.", "vs": "vs", "draw": "Seri", "wins": "{name} menang {a}–{b}",
+    "round": { "patience": "Sabar", "pace": "Gesit", "range": "Jangkauan", "age": "Umur" },
+    "roundRule": { "patience": "Hold biasanya lebih lama", "pace": "Swap 30 hari lebih banyak", "range": "Token lebih beragam", "age": "Wallet lebih tua" },
+    "note": "Yang diadu kebiasaan. Menang bukan berarti lebih jago atau lebih cuan."
+  },
+  "token": {
+    "title": "Isi tokennya apa, sih?", "lead": "Cari, baca buktinya, lalu kasih pendapat.", "search": "Cari nama, simbol, atau alamat", "noResults": "Nggak ada token yang cocok dengan “{q}”.", "onSolana": "Solana",
+    "fact": { "price": "Harga", "mcap": "Kapitalisasi pasar", "fdv": "Nilai terdilusi penuh", "liquidity": "Likuiditas", "volume": "Volume, 24 jam", "supplyTotal": "Total suplai", "supplyCirc": "Suplai beredar" },
+    "priceTitle": "Harga, 90 hari terakhir", "low": "Terendah", "high": "Tertinggi", "date": "Tanggal", "showTable": "Lihat sebagai tabel",
+    "holders": "Siapa pemegang suplainya", "holder": { "pools": "Pool likuiditas", "top10": "10 wallet teratas", "others": "Lainnya" },
+    "top10Up": "Porsi 10 teratas naik {n} poin dalam 30 hari.", "top10Down": "Porsi 10 teratas turun {n} poin dalam 30 hari.",
+    "checks": "Pemeriksaan kontrak dan pasar", "checksLead": "Tiap pemeriksaan berdiri sendiri. Nggak ada skor total, dan lolos semua bukan berarti token itu aman.",
+    "result": { "pass": "Bersih", "warn": "Cermati", "fail": "Tanda bahaya", "unknown": "Belum dicek" },
+    "count": "{pass} bersih, {warn} perlu dicermati, {fail} tanda bahaya, {unknown} belum dicek",
+    "notConnected": "Data token langsung belum tersambung, dan kami nggak mau mengarang angka. Sementara itu, buka token demo."
+  },
+  "check": {
+    "mint": { "name": "Cetak token", "pass": "Nggak ada yang bisa menambah suplai.", "warn": "Suplai bisa ditambah lewat multisig.", "fail": "Satu wallet bisa mencetak suplai tanpa batas.", "unknown": "Belum dicek." },
+    "freeze": { "name": "Pembekuan wallet", "pass": "Nggak ada yang bisa membekukan pemegang.", "warn": "Pembekuan bisa dilakukan lewat multisig.", "fail": "Satu wallet bisa membekukan siapa pun. Efeknya seperti blacklist.", "unknown": "Belum dicek." },
+    "metadata": { "name": "Ubah identitas", "pass": "Nama dan gambar terkunci.", "warn": "Nama dan gambar masih bisa diubah.", "fail": "Nama dan gambar diubah setelah rilis.", "unknown": "Belum dicek." },
+    "tax": { "name": "Pajak transfer", "pass": "Transfer tanpa biaya token.", "warn": "Ada biaya transfer kecil.", "fail": "Biaya transfer tinggi dan bisa dinaikkan.", "unknown": "Belum dicek." },
+    "liquidity": { "name": "Likuiditas", "pass": "Sebagian besar likuiditas dikunci atau dibakar.", "warn": "Sebagian likuiditas bisa ditarik.", "fail": "Hampir semua likuiditas bisa ditarik kapan saja.", "unknown": "Belum dicek." },
+    "concentration": { "name": "Konsentrasi", "pass": "10 wallet teratas memegang di bawah 20%.", "warn": "10 wallet teratas memegang 20% sampai 40%.", "fail": "10 wallet teratas memegang di atas 40%.", "unknown": "Belum dicek." },
+    "insiders": { "name": "Wallet terkait", "pass": "Nggak ada kaitan yang janggal.", "warn": "Sebagian pembeli awal didanai wallet yang sama.", "fail": "Banyak pembeli awal didanai wallet yang sama.", "unknown": "Belum dicek di rilis ini." }
+  },
+  "vote": { "title": "Pop atau Flop?", "ask": "Firasat kamu soal {symbol}?", "pop": "Pop", "flop": "Flop", "hold": "Tekan dan tahan untuk memilih", "hidden": "Hasil muncul setelah kamu memilih.", "yours": "Pilihan kamu: {choice}.", "change": "Ganti pilihan", "total": "{n} suara, hitungan demo plus suaramu", "note": "Cuma opini. Bukan prediksi harga atau saran." },
+  "share": { "title": "Bagikan", "native": "Bagikan", "copy": "Salin link", "copied": "Link tersalin", "copyFail": "Gagal menyalin. Salin dari kolom alamat, ya.", "image": "Ambil kartunya", "walletText": "Wallet aku {name}. Punya kamu?", "tokenText": "Pop atau Flop: {name}? Lihat buktinya, lalu pilih.", "versusText": "Adu wallet. Siapa yang menang?" },
+  "ranks": { "title": "Paling aktif minggu ini", "lead": "Poin dari adu wallet, lencana, dan suara. Bukan dari cuan.", "rank": "Peringkat", "who": "Siapa", "faceoffs": "Adu wallet", "badges": "Lencana", "votes": "Suara", "points": "Poin", "rule": "Adu wallet 10, lencana 15, suara 2." },
+  "you": { "title": "Pojok kamu", "lead": "Suara tersimpan di perangkat ini. Akun menyusul bersama backend.", "empty": "Kamu belum nge-pop apa pun.", "emptyCta": "Pilih token hari ini", "votes": "Suara kamu", "clear": "Hapus semua suara", "wallet": "Wallet" },
+  "person": { "notFound": "Nggak ada yang pakai nama itu.", "view": "Lihat wallet-nya" },
+  "notFound": { "title": "Gelembung ini sudah pecah", "back": "Balik ke Jelajah" }
+}

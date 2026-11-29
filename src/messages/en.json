@@ -1,0 +1,77 @@
+{
+  "meta": { "title": "CHAIN POP", "tagline": "Discover. Investigate. Vote. Pop!", "description": "Find out what your wallet says about you, and what's really inside a token." },
+  "nav": { "home": "Discover", "scan": "Scan", "tokens": "Tokens", "ranks": "Ranks", "you": "You", "main": "Main", "skip": "Skip to content" },
+  "demoBar": "Demo data. Every wallet, token and person here is made up.",
+  "theme": { "toLight": "Use light theme", "toDark": "Use dark theme" },
+  "lang": { "label": "Language" },
+  "truth": { "fact": "On-chain", "demo": "Demo", "demoSource": "Demo data", "read": "Our read", "unknown": "Unknown", "source": "Source: {source}, {date}" },
+  "scan": {
+    "label": "Wallet address, token address or token name",
+    "placeholder": "Paste a wallet or type a token",
+    "go": "Scan", "invalid": "That's not a Solana address or a token we know. Check it and try again.",
+    "try": "Or meet a demo wallet", "title": "Who's holding the wallet?",
+    "lead": "Drop in an address. We read how it behaves and tell you who it is."
+  },
+  "home": {
+    "title": "Your wallet has a personality. Meet it.",
+    "lead": "Paste a Solana address. Get a character, the receipts, and something to send your group chat.",
+    "popHint": "Go on, pop them",
+    "todayToken": "Today's token", "todayWallet": "Today's wallet", "moreTokens": "On the stand", "cast": "The cast",
+    "castLead": "Five ways to be on-chain. No profit rankings, just habits.", "seeReport": "Open the full report", "seeWallet": "Meet this wallet"
+  },
+  "archetype": {
+    "diamond": { "name": "The Diamond Hands", "line": "Sells about as often as a solar eclipse.", "strength": "Doesn't flinch when the chart does.", "weakness": "May be holding on out of love, not logic.", "rule": "Typical hold of 90 days or more, across at least 5 closed positions." },
+    "degen": { "name": "The Degen", "line": "Sleep is just a gap between candles.", "strength": "Moves before most people find the link.", "weakness": "Has met a lot of tokens once.", "rule": "100+ swaps in 30 days, with at least half of tokens bought in their first week." },
+    "swing": { "name": "The Swing Trader", "line": "In, out, tea break, back in.", "strength": "Has a rhythm and sticks to it.", "weakness": "Tends to leave right before the good part.", "rule": "Typical hold of 2 to 30 days, with at least 3 tokens traded round trip more than once." },
+    "whale": { "name": "The Whale", "line": "Gets in the pool. Everyone else gets wet.", "strength": "Room to be patient.", "weakness": "Can't tiptoe anywhere.", "rule": "Known holdings worth $1M or more." },
+    "ghost": { "name": "The Ghost Wallet", "line": "Last seen somewhere near the old chart.", "strength": "Perfectly immune to this week's drama.", "weakness": "Might have lost the password.", "rule": "At least 10 swaps, then 180 days or more of silence." },
+    "none": { "name": "Still a Mystery", "notEnough": "Not enough history to say anything fair. Come back after a few more swaps.", "noPattern": "Plenty of activity, no single habit that stands out. Hard to pin down. Respect." }
+  },
+  "wallet": {
+    "why": "Why this one", "confidence": { "high": "Strong match", "medium": "Good match", "low": "Close call" },
+    "runnerUp": "Also a bit of {name}", "strength": "Superpower", "weakness": "Kryptonite", "badges": "Badges", "noBadges": "No badges yet.",
+    "facts": "The receipts", "coverage": "Based on {n} swaps. Rules {version}, not yet calibrated on real wallets.",
+    "holdTitle": "How long positions were held", "dayUnit": "d", "holdUnit": "Closed positions by holding time",
+    "metric": { "ageDays": "Wallet age", "totalSwaps": "Swaps, all time", "swaps30d": "Swaps, 30 days", "distinctTokens": "Tokens traded", "medianHoldDays": "Typical hold", "maxHoldDays": "Longest hold", "daysSinceActive": "Last active", "portfolioUsd": "Known holdings", "youngTokenShare": "Bought in first week" },
+    "days": "{n, plural, one {# day} other {# days}}", "hours": "{n, plural, one {# hour} other {# hours}}", "ago": "{n, plural, =0 {Today} one {# day ago} other {# days ago}}",
+    "challenge": "Start a face-off", "claim": "Claim this wallet", "claimSoon": "Claiming opens with live data.",
+    "notConnectedTitle": "That's a real address", "notConnected": "Live Solana data isn't connected yet, and we won't make numbers up. Meet a demo wallet in the meantime.",
+    "invalidTitle": "Nothing at that address", "invalid": "It isn't a valid Solana address. Check for a missing character."
+  },
+  "badge": {
+    "og": { "name": "OG", "rule": "Wallet is 1,000+ days old" }, "centurion": { "name": "Centurion", "rule": "100+ swaps" }, "explorer": { "name": "Explorer", "rule": "50+ tokens traded" },
+    "ironGrip": { "name": "Iron Grip", "rule": "Held one position for a year or more" }, "selective": { "name": "Picky", "rule": "10+ swaps across 12 tokens or fewer" }
+  },
+  "versus": {
+    "title": "Face-off", "pick": "Pick an opponent", "pickLead": "Send the link to a friend, or choose a demo rival.", "vs": "vs", "draw": "Dead even", "wins": "{name} takes it {a}–{b}",
+    "round": { "patience": "Patience", "pace": "Pace", "range": "Range", "age": "Age" },
+    "roundRule": { "patience": "Longer typical hold", "pace": "More swaps in 30 days", "range": "More tokens traded", "age": "Older wallet" },
+    "note": "Rounds compare habits. Winning isn't a sign of skill or profit."
+  },
+  "token": {
+    "title": "What's inside the token?", "lead": "Search, read the evidence, then say what you think.", "search": "Search by name, symbol or address", "noResults": "No token matches “{q}”.", "onSolana": "Solana",
+    "fact": { "price": "Price", "mcap": "Market cap", "fdv": "Fully diluted value", "liquidity": "Liquidity", "volume": "Volume, 24h", "supplyTotal": "Total supply", "supplyCirc": "Circulating supply" },
+    "priceTitle": "Price, last 90 days", "low": "Low", "high": "High", "date": "Date", "showTable": "Show as table",
+    "holders": "Who holds the supply", "holder": { "pools": "Liquidity pools", "top10": "Top 10 wallets", "others": "Everyone else" },
+    "top10Up": "The top 10 share rose {n} points in 30 days.", "top10Down": "The top 10 share fell {n} points in 30 days.",
+    "checks": "Contract and market checks", "checksLead": "Each check stands alone. There is no overall score, and passing every check doesn't make a token safe.",
+    "result": { "pass": "Clear", "warn": "Look closer", "fail": "Red flag", "unknown": "Not checked" },
+    "count": "{pass} clear, {warn} to look at, {fail} red flags, {unknown} not checked",
+    "notConnected": "Live token data isn't connected yet, and we won't make numbers up. Open a demo token in the meantime."
+  },
+  "check": {
+    "mint": { "name": "Minting", "pass": "No one can create more supply.", "warn": "More can be minted, under a multisig.", "fail": "One wallet can create unlimited supply.", "unknown": "Not checked yet." },
+    "freeze": { "name": "Freezing wallets", "pass": "No one can freeze holders.", "warn": "Freezing is possible, under a multisig.", "fail": "One wallet can freeze any holder. This works like a blacklist.", "unknown": "Not checked yet." },
+    "metadata": { "name": "Changing details", "pass": "Name and image are locked.", "warn": "Name and image can still be changed.", "fail": "Name and image were changed after launch.", "unknown": "Not checked yet." },
+    "tax": { "name": "Transfer tax", "pass": "No fee on transfers.", "warn": "A small transfer fee applies.", "fail": "The transfer fee is high and can be raised.", "unknown": "Not checked yet." },
+    "liquidity": { "name": "Liquidity", "pass": "Most liquidity is locked or burned.", "warn": "Part of the liquidity can be withdrawn.", "fail": "Nearly all liquidity can be withdrawn at any time.", "unknown": "Not checked yet." },
+    "concentration": { "name": "Concentration", "pass": "The top 10 wallets hold under 20%.", "warn": "The top 10 wallets hold 20% to 40%.", "fail": "The top 10 wallets hold over 40%.", "unknown": "Not checked yet." },
+    "insiders": { "name": "Linked wallets", "pass": "No unusual links found.", "warn": "Some early buyers share a funding wallet.", "fail": "Many early buyers share a funding wallet.", "unknown": "Not checked in this release." }
+  },
+  "vote": { "title": "Pop or Flop?", "ask": "What's your gut on {symbol}?", "pop": "Pop", "flop": "Flop", "hold": "Press and hold to vote", "hidden": "Results appear after you vote.", "yours": "You said {choice}.", "change": "Change my vote", "total": "{n} votes, demo tally plus yours", "note": "Opinion only. Not a price call or advice." },
+  "share": { "title": "Share", "native": "Share", "copy": "Copy link", "copied": "Link copied", "copyFail": "Couldn't copy. Select the address bar instead.", "image": "Get the card", "walletText": "My wallet is {name}. What's yours?", "tokenText": "Pop or Flop: {name}? See the evidence and vote.", "versusText": "Wallet face-off. Who wins?" },
+  "ranks": { "title": "Most active this week", "lead": "Points come from face-offs, badges and votes. Never from profit.", "rank": "Rank", "who": "Who", "faceoffs": "Face-offs", "badges": "Badges", "votes": "Votes", "points": "Points", "rule": "Face-off 10, badge 15, vote 2." },
+  "you": { "title": "Your corner", "lead": "Votes are saved on this device. Accounts arrive with the backend.", "empty": "You haven't popped anything yet.", "emptyCta": "Vote on today's token", "votes": "Your votes", "clear": "Clear my votes", "wallet": "Wallet" },
+  "person": { "notFound": "No one here by that name.", "view": "See the wallet" },
+  "notFound": { "title": "This bubble already popped", "back": "Back to Discover" }
+}

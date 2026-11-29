@@ -1,0 +1,11 @@
+# Private planning notes and local files never leave this machine.
+/docs
+/read.md
+/AGENTS.md
+/CLAUDE.md
+/README.md
+.env
+.env.*
+/.next
+/node_modules
+*.tsbuildinfo
