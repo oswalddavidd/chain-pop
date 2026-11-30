@@ -5,17 +5,17 @@
 /* Dark is the default; light is opt-in through data-theme. */
 :root {
   color-scheme: dark;
-  --bg: #1b0f24; --panel: #2b1a37; --raised: #3a2548; --ink: #fdf1f7; --mute: #cdb5d6; --line: #533a62;
+  --bg: #1b0f24; --panel: #2b1a37; --raised: #3a2548; --ink: #fdf1f7; --mute: #cdb5d6; --line: #533a62; --link: #6ccbf7;
   --c1: #3987e5; --c2: #d95926; --c3: #199e70;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #ffffff; --panel: #fbe6f0; --raised: #f4d3e3; --ink: #1b0f24; --mute: #614a6d; --line: #d9bccb;
+  --bg: #ffffff; --panel: #fbe6f0; --raised: #f4d3e3; --ink: #1b0f24; --mute: #614a6d; --line: #d9bccb; --link: #1b5fa8;
   --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a;
 }
 @theme inline {
   --color-bg: var(--bg); --color-panel: var(--panel); --color-raised: var(--raised); --color-ink: var(--ink);
-  --color-mute: var(--mute); --color-line: var(--line);
+  --color-mute: var(--mute); --color-line: var(--line); --color-link: var(--link);
   --color-dk: #1b0f24; --color-pink: #ff79b4; --color-lemon: #ffd84d; --color-sky: #6ccbf7; --color-mint: #6fdcab; --color-peri: #9db4ff;
   --font-display: "Dela Gothic One", "Figtree Variable", sans-serif;
   --font-sans: "Figtree Variable", system-ui, sans-serif;
@@ -39,11 +39,20 @@
 .btn-line { border: 2px solid var(--line); color: var(--ink); }
 .on-color .btn-line { border-color: #1b0f24; color: #1b0f24; }
 
-.bubble { position: relative; border-radius: 50%; aspect-ratio: 1; color: #1b0f24; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .5s linear; }
+.bubble { position: relative; border-radius: 50%; aspect-ratio: 1; color: #1b0f24; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .5s linear; }
 .bubble::after { content: ""; position: absolute; left: 17%; top: 13%; width: 26%; height: 15%; border-radius: 50%; background: #fff; opacity: .75; transform: rotate(-32deg); }
 .bubble.holding { transform: scale(1.16); }
 @keyframes pop { 0% { transform: scale(1.16); } 45% { transform: scale(1.32); opacity: .5; } 100% { transform: scale(0); opacity: 0; } }
 .bubble.popped { animation: pop .28s ease-out forwards; }
+/* Likes and reposts burst like a bubble. */
+.action.is-on .action-icon { color: var(--hit, currentColor); position: relative; animation: pip .35s cubic-bezier(.2, 1.6, .4, 1); }
+:root[data-theme="light"] .action.is-on .action-icon { filter: saturate(1.3) brightness(.72); }
+.action.is-on .action-icon::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid var(--hit, transparent); opacity: 0; animation: burst .45s ease-out; }
+@keyframes pip { from { transform: scale(.4); } }
+@keyframes burst { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.5); } }
+/* Off-screen posts skip rendering work until they are near. */
+.feed-item { content-visibility: auto; contain-intrinsic-size: auto 380px; }
+.field-auto { field-sizing: content; max-height: 180px; }
 @keyframes arrive { from { opacity: 0; transform: scale(.7); } }
 .arrive { animation: arrive .35s cubic-bezier(.2, 1.4, .4, 1) backwards; }
 }

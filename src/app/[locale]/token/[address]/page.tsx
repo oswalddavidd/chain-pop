@@ -5,8 +5,10 @@ import { TokenList, TokenMark } from "@/components/Lists";
 import { PriceChart } from "@/components/PriceChart";
 import { Share } from "@/components/Share";
 import { FactChip, FactValue, SourceLine } from "@/components/Truth";
+import { PostList } from "@/components/feed/PostList";
 import { Vote } from "@/components/Vote";
 import { CHECKS, demoTokens, type CheckResult } from "@/lib/demo/tokens";
+import { postsAboutToken } from "@/lib/feed/build";
 import { num, usd } from "@/lib/format";
 import { getToken } from "@/lib/provider";
 
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function Page({ params }: P) {
   const { locale, address } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("token"), k = await getTranslations("check"), w = await getTranslations("wallet"), s = await getTranslations("share");
+  const t = await getTranslations("token"), k = await getTranslations("check"), w = await getTranslations("wallet"), s = await getTranslations("share"), f = await getTranslations("feed");
   const r = await getToken(address);
   if (r.kind !== "found") return (
     <div className="wrap mt-8"><h1 className="text-3xl">{r.kind === "invalid" ? w("invalidTitle") : w("notConnectedTitle")}</h1><p className="mt-3 mb-8 max-w-[60ch] text-lg">{r.kind === "invalid" ? w("invalid") : t("notConnected")}</p><TokenList tokens={demoTokens} /></div>
@@ -32,7 +34,7 @@ export default async function Page({ params }: P) {
       <div className="grid min-w-0 gap-8">
         <header className="flex items-center gap-4"><TokenMark token={x} className="size-16 text-3xl" /><div className="min-w-0"><h1 className="text-3xl">{x.name}</h1><p className="mt-1 flex flex-wrap items-center gap-2 text-mute">${x.symbol} · {t("onSolana")} · <span className="break-all">{x.id}</span> <FactChip fact={x.facts.price} /></p></div></header>
         <div className="rounded-[28px] bg-panel p-5"><PriceChart data={x.history} /></div>
-        <section><dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">{F.map(([key, f]) => <FactValue key={key} label={t(`fact.${key}`)} fact={x.facts[key]} format={f} />)}</dl><SourceLine fact={x.facts.price} /></section>
+        <section><dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">{F.map(([key, fmt]) => <FactValue key={key} label={t(`fact.${key}`)} fact={x.facts[key]} format={fmt} />)}</dl><SourceLine fact={x.facts.price} /></section>
         <section>
           <h2 className="text-2xl">{t("checks")}</h2><p className="mt-1 max-w-[62ch] text-mute">{t("checksLead")}</p>
           <p className="mt-2 font-semibold">{t("count", { pass: count("pass"), warn: count("warn"), fail: count("fail"), unknown: count("unknown") })}</p>
@@ -41,6 +43,7 @@ export default async function Page({ params }: P) {
           <SourceLine fact={x.facts.price} />
         </section>
         <section className="rounded-[28px] bg-panel p-5"><h2 className="mb-4 text-xl">{t("holders")}</h2><HolderBar holders={x.holders} /><p className="mt-4">{t(x.top10Change30d >= 0 ? "top10Up" : "top10Down", { n: n(Math.abs(x.top10Change30d)) })}</p><SourceLine fact={x.facts.price} /></section>
+        <section><h2 className="mb-4 text-2xl">{f("talk")}</h2><PostList posts={postsAboutToken(x.id)} about={{ token: { id: x.id, symbol: x.symbol } }} empty={f("talkEmpty")} /></section>
       </div>
       <div className="grid gap-5 lg:sticky lg:top-6"><Vote id={x.id} symbol={`$${x.symbol}`} base={x.votes} /><Share text={s("tokenText", { name: x.name })} path={path} image={`${path}/card`} /></div>
     </div>

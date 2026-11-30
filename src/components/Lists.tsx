@@ -1,14 +1,13 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+export { TokenMark } from "./TokenMark";
 import type { DemoToken } from "@/lib/demo/tokens";
 import { demoWallets, type DemoWallet } from "@/lib/demo/wallets";
 import { usd } from "@/lib/format";
 import { classify } from "@/lib/wallet/classify";
+import { TokenMark } from "./TokenMark";
 import { ARCHETYPE_COLOR, Character } from "./Character";
 
-export function TokenMark({ token, className = "size-12 text-xl" }: { token: DemoToken; className?: string }) {
-  return <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-full font-display text-dk ${className}`} style={{ background: token.hue }}>{token.symbol[0]}</span>;
-}
 export function TokenList({ tokens }: { tokens: DemoToken[] }) {
   const l = useLocale(), d = useTranslations("truth");
   return (

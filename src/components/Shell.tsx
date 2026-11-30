@@ -7,22 +7,24 @@ import { routing } from "@/i18n/routing";
 
 const ICON = {
   home: <><circle cx="9" cy="10" r="6" /><circle cx="18" cy="17" r="3.5" /></>,
-  scan: <><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" /><circle cx="12" cy="12" r="3" /></>,
-  tokens: <><circle cx="12" cy="12" r="9" /><path d="M12 7v10M8.5 10.5h7" /></>,
-  ranks: <path d="M5 20v-7M12 20V4M19 20v-10" />,
+  discover: <><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4" /></>,
+  court: <><circle cx="8" cy="12" r="5.5" /><circle cx="17" cy="12" r="4.5" /></>,
+  wallet: <><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" /><circle cx="12" cy="12" r="3" /></>,
   you: <><circle cx="12" cy="8" r="4" /><path d="M4 21c1-5 4-7 8-7s7 2 8 7" /></>,
 };
-const TABS = [["home", "/"], ["scan", "/wallet"], ["tokens", "/token"], ["ranks", "/leaderboard"], ["you", "/you"]] as const;
+const TABS = [["home", "/"], ["discover", "/discover"], ["court", "/court"], ["wallet", "/wallet"], ["you", "/you"]] as const;
+/** Pages without their own tab light up the tab they belong to. */
+const OWNER: Record<string, string> = { post: "/", u: "/", topic: "/discover", token: "/discover", leaderboard: "/discover", versus: "/wallet" };
 
 function Nav({ className, bottom }: { className: string; bottom?: boolean }) {
   const t = useTranslations("nav"), p = usePathname();
   return (
     <nav aria-label={t("main")} className={className}>
       {TABS.map(([k, href]) => {
-        const on = href === "/" ? p === "/" : p.startsWith(href);
+        const root = p.split("/")[1] ?? "", on = (OWNER[root] ?? `/${root}`) === href;
         return (
           <Link key={k} href={href} aria-current={on ? "page" : undefined}
-            className={bottom ? `flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-[13px] font-semibold ${on ? "text-ink" : "text-mute"}` : `rounded-full px-4 py-2 font-semibold ${on ? "bg-raised" : "text-mute hover:text-ink"}`}>
+            className={bottom ? `flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-[12px] font-semibold whitespace-nowrap ${on ? "text-ink" : "text-mute"}` : `rounded-full px-4 py-2 font-semibold ${on ? "bg-raised" : "text-mute hover:text-ink"}`}>
             {bottom && <svg viewBox="0 0 24 24" width="23" height="23" fill={on ? "#ff79b4" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICON[k]}</svg>}
             {t(k)}
           </Link>
@@ -67,7 +69,7 @@ export function Header() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-lemon focus:p-3 focus:text-dk">{n("skip")}</a>
       <p className="bg-lemon px-4 py-1.5 text-center text-sm font-semibold text-dk">{t("demoBar")}</p>
-      <header className="wrap flex items-center gap-3 py-3">
+      <header className="mx-auto flex w-full max-w-[1280px] px-4 items-center gap-3 py-3">
         <Link href="/" className="font-display text-xl whitespace-nowrap">CHAIN <span className="inline-block -rotate-3 rounded-full bg-pink px-2.5 text-dk">POP</span></Link>
         <Nav className="ml-4 hidden gap-1 lg:flex" />
         <div className="ml-auto flex items-center gap-2"><Suspense fallback={null}><LangSwitch /></Suspense><ThemeToggle /></div>

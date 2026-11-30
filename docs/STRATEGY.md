@@ -6,6 +6,16 @@
 
 ---
 
+## Decision, 30 November 2026: Pop Feed is the homepage (overrides Release 1 below)
+
+Founder decision. The home page is Pop Feed (For You, Following, Trending). Navigation is Home, Discover, Pop Court, Wallet Pop, Profile; Token Pop and the leaderboard live under Discover. Following, comments, reposts, bookmarks, image posts and Pop Court cases are **back in scope**; the demo frontend has them, stored on the device only.
+
+Still true: no betting; verdicts never change a token's checks; nothing is ranked by payment; user text is not auto-translated. Deferred: scored verdicts, juror scores, notifications, video.
+
+Needed before real people can post: accounts, a server database, reporting/blocking/moderation (images most of all), spam limits. The 13-week estimate below does **not** include these.
+
+**Open risk:** a feed needs people posting daily. Plan who seeds it before launch.
+
 ## Decisions: Release 1 (overrides anything below that conflicts)
 
 Sections 0 to 12 are the original analysis. They put Pop Court first; that was **not** adopted. Court material below is now the design for a later release.
